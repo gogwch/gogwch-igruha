@@ -19,14 +19,14 @@ class VoteItem extends StatelessWidget {
             children: [
               Icon(
                 isUp ? Icons.arrow_upward : Icons.arrow_downward,
-                color: isUp ? Colors.green : Colors.red,
+                color: isUp ? Color.fromARGB(255, 103, 139, 38) : Colors.red,
                 size: 18,
               ),
               SizedBox(width: 6),
               Text(
                 name,
                 style: TextStyle(
-                  color: isUp ? Colors.green : Colors.red,
+                  color: isUp ? Color.fromARGB(255, 103, 139, 38) : Colors.red,
                   fontWeight: FontWeight.w700,
                 ),
               ),

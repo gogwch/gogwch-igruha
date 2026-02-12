@@ -3,8 +3,11 @@ import 'package:torrent_igruha/resources/image.dart';
 import 'package:torrent_igruha/widgets/game_list/comment_widget.dart';
 import 'package:torrent_igruha/widgets/game_list/loh_widget.dart';
 import 'package:torrent_igruha/widgets/sidebar_widget.dart';
+import 'package:torrent_igruha/widgets/theme_provider_widget.dart';
 import 'game_details/vote_window/main_decoration_line_widget.dart';
+import 'game_details/vote_window/vote_dialog.dart';
 import 'main_screen_widget.dart';
+import 'mode_colors_widget.dart';
 
 class SteamKeyWidget extends StatelessWidget {
   const SteamKeyWidget({super.key});
@@ -13,10 +16,25 @@ class SteamKeyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black87,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        scrolledUnderElevation: 0.0,
         leading: Align(
           alignment: Alignment.center,
-          child: Icon(Icons.sunny, color: Colors.orangeAccent, size: 32),
+          child: Theme(
+            data: Theme.of(context)
+                .copyWith(iconTheme: IconThemeData(color: Colors.orangeAccent)),
+            child: IconButton(
+              onPressed: () {
+                final provider = ThemeProviderWidget.of(context);
+                provider.onThemeChanged(
+                  provider.mode == ThemeMode.dark
+                      ? ThemeMode.light
+                      : ThemeMode.dark,
+                );
+              },
+              icon: Icon(Icons.sunny, size: 32),
+            ),
+          ),
         ),
         actions: [
           TextButton(
@@ -26,7 +44,7 @@ class SteamKeyWidget extends StatelessWidget {
               child: Text(
                 'Войти',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Colors.grey,
                   fontSize: 20,
                 ),
               ),
@@ -35,7 +53,7 @@ class SteamKeyWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(
-              Icons.perm_contact_cal_rounded,
+              Icons.account_box_outlined,
               size: 36,
               color: Colors.white,
             ),
@@ -80,7 +98,7 @@ class SteamKeyWidget extends StatelessWidget {
                                   style: TextStyle(
                                     fontWeight: FontWeight.normal,
                                     fontSize: 32,
-                                    color: Colors.black,
+                                    color: ModeColors.title2(context),
                                   ),
                                 ),
                               ),
@@ -90,7 +108,7 @@ class SteamKeyWidget extends StatelessWidget {
                               'Игруха',
                               style: TextStyle(
                                 fontSize: 32,
-                                color: Color(0xFF8BC34A),
+                                color: ModeColors.title(context),
                               ),
                             ),
                           ],
@@ -98,7 +116,7 @@ class SteamKeyWidget extends StatelessWidget {
                         SizedBox(height: 4),
                         Text(
                           'Неоф. статичное кидалово | Перди сколько влезет ;)',
-                          style: TextStyle(fontSize: 11),
+                          style: TextStyle(fontSize: 11, color: ModeColors.title2(context)),
                           softWrap: true,
                         ),
                       ],
@@ -138,7 +156,7 @@ class SteamKeyWidget extends StatelessWidget {
                           );
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF8BC34A),
+                          backgroundColor: ModeColors.containerOrButton(context),
                           shadowColor: Colors.green,
                           padding: const EdgeInsets.all(12.0),
                           shape: RoundedRectangleBorder(
@@ -160,7 +178,7 @@ class SteamKeyWidget extends StatelessWidget {
                 child: Container(
                   height: 62,
                   width: double.infinity,
-                  color: const Color(0xFF8BC34A),
+                  color:  ModeColors.containerOrButton(context),
                   child: Padding(
                     padding: const EdgeInsets.all(13.0),
                     child: Row(
@@ -221,12 +239,12 @@ class SteamKeyWidget extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    const Text(
+                     Text(
                       '243',
                       style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 15,
-                          color: Colors.black54),
+                          color: ModeColors.title2(context)),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 8.0),
@@ -240,19 +258,19 @@ class SteamKeyWidget extends StatelessWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 8.0),
-                      child: const Text(
+                      child: Text(
                         'Просмотров:',
                         style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 15,
-                            color: Colors.black54),
+                            color: Colors.grey),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 8.0),
-                      child: const Text(
+                      child: Text(
                         '1499495',
-                        style: TextStyle(fontSize: 15, color: Colors.black87),
+                        style: TextStyle(fontSize: 15, color: ModeColors.title2(context)),
                       ),
                     ),
                   ],
@@ -260,35 +278,56 @@ class SteamKeyWidget extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(left: 8.0, top: 8.0),
-                child: Container(
-                  height: 35,
-                  width: 125,
-                  decoration: BoxDecoration(
-                    color: Color(0xFFE7C200),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(Icons.thumb_down_alt_outlined, size: 22),
-                      Text(
-                        '+292',
-                        style: TextStyle(
-                          shadows: [
-                            Shadow(
-                              offset: Offset(1.1, 1.1),
-                              color: Colors.black45,
-                              blurRadius: 2,
-                            ),
-                          ],
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 15,
-                        ),
+                child: Row(
+                  children: [
+                    Container(
+                      height: 35,
+                      width: 125,
+                      decoration: BoxDecoration(
+                        color: ModeColors.voteDialog(context),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      Icon(Icons.thumb_up_alt_outlined, size: 22),
-                    ],
-                  ),
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4.0),
+                            child:
+                            Icon(Icons.thumb_down_alt_outlined, size: 22),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 1.0),
+                            child: TextButton(
+                              child: Text(
+                                '+3814',
+                                style: TextStyle(
+                                  shadows: <Shadow>[
+                                    Shadow(
+                                      offset: Offset(1.1, 1.1),
+                                      color: Colors.black45,
+                                      blurRadius: 2,
+                                    ),
+                                  ],
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              onPressed: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (_) => VoteDialog(),
+                                );
+                              },
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4.0),
+                            child: Icon(Icons.thumb_up_alt_outlined, size: 22),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: 8),
@@ -419,7 +458,7 @@ class SteamKeyWidget extends StatelessWidget {
                   height: 160,
                   width: 400,
                   decoration: BoxDecoration(
-                      color: Color(0xFF8BC24A),
+                      color: ModeColors.containerOrButton(context),
                       borderRadius: BorderRadius.circular(6)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

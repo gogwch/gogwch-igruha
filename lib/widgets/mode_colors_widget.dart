@@ -42,6 +42,31 @@ class ModeColors {
       Theme.of(context).brightness == Brightness.dark
           ? const Color(0xFF343A46)
           : const Color(0xFFF0F0F0);
+
+  static Color sidebarButtonB(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF006B8B)
+          : const Color(0xFF0EACDD);
+
+  static Color sidebarButtonA(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF39424F)
+          : const Color(0xFF8BC34A);
+
+  static Color sidebarBackground(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF343A46)
+          : const Color(0xFFF0F0F0);
+
+  static Color voteDialog (BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFFBB9C00)
+          : const Color(0xFFE7C200);
+
+  static Color voteDialog2 (BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? Colors.black38
+          : Colors.red;
 }
 
 class ModeColorsWidget extends StatelessWidget {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:torrent_igruha/widgets/main_screen_widget.dart';
 import 'package:torrent_igruha/widgets/theme_manager_widget.dart';
 import 'package:torrent_igruha/widgets/theme_provider_widget.dart';
-
 import 'widgets/mode_colors_widget.dart';
 
 void main() {

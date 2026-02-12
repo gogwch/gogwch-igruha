@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:torrent_igruha/widgets/main_screen_widget.dart';
+import 'package:torrent_igruha/widgets/mode_colors_widget.dart';
 
 class Button {
   final String text;
@@ -41,25 +42,32 @@ class ContainerButtonWidget extends StatelessWidget {
     double? roundedCornersValue,
     Color? color,
   ) {
-    return SizedBox(
-      width: 10,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color ?? Color(0xFF8BC34A),
-          shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(roundedCornersValue ?? 0), // <-- Radius
+    return Align(
+      alignment: Alignment.center,
+      child: SizedBox(
+        height: 45,
+        width: 260,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: color ?? ModeColors.sidebarButtonA(context),
+              shape: RoundedRectangleBorder(
+                borderRadius:
+                    BorderRadius.circular(roundedCornersValue ?? 0), // <-- Radius
+              ),
+            ),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (context) => MainScreenWidget(),
+                ),
+              );
+            },
+            child: Text(text, style: TextStyle(color: Colors.white)),
           ),
         ),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (context) => MainScreenWidget(),
-            ),
-          );
-        },
-        child: Text(text),
       ),
     );
   }
