@@ -27,9 +27,9 @@ class GameListWidget extends StatelessWidget {
             itemCount: gamesList.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisSpacing: 20,
-              crossAxisSpacing: 20,
-              childAspectRatio: 180 / 360, // 180x300 image + text & margin
+              mainAxisSpacing: 1,
+              crossAxisSpacing: 15,
+              childAspectRatio: 180 / 330, // 180x300 image + text & margin
             ),
             itemBuilder: (context, index) {
               return _buildGameCard(context, gamesList[index]);
@@ -57,7 +57,7 @@ class GameListWidget extends StatelessWidget {
             },
             child: Image.asset(
               game.image,
-              width: 180,
+              width: 195,
               height: 300,
               fit: BoxFit.cover,
             ),

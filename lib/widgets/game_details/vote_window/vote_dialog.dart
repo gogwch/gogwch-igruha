@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:torrent_igruha/widgets/game_details/vote_window/vote_item_line.dart';
+import 'package:torrent_igruha/widgets/mode_colors_widget.dart';
 import 'vote_item.dart';
 
 class VoteDialog extends StatelessWidget {
@@ -47,7 +48,7 @@ class VoteDialog extends StatelessWidget {
                   child: Container(
                     height: 18,
                     decoration: BoxDecoration(
-                      color: Colors.green,
+                      color: Color.fromARGB(255, 103, 139, 38),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10),
@@ -62,7 +63,7 @@ class VoteDialog extends StatelessWidget {
                   child: Container(
                     height: 18,
                     decoration: BoxDecoration(
-                      color: Colors.red,
+                      color: ModeColors.voteDialog2(context),
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(10),
                         bottomRight: Radius.circular(10),

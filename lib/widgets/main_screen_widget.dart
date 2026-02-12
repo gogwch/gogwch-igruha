@@ -95,6 +95,14 @@ class _MainScreenWidgetState extends State<MainScreenWidget> {
         .where((game) => game.name.toLowerCase().contains(_query))
         .toList();
 
+    var _isPressed = false;
+
+    void _toggleButton() {
+      setState(() {
+        _isPressed = !_isPressed;
+      });
+    }
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
@@ -106,6 +114,7 @@ class _MainScreenWidgetState extends State<MainScreenWidget> {
                 .copyWith(iconTheme: IconThemeData(color: Colors.orangeAccent)),
             child: IconButton(
               onPressed: () {
+                _toggleButton();
                 final provider = ThemeProviderWidget.of(context);
                 provider.onThemeChanged(
                   provider.mode == ThemeMode.dark
@@ -113,7 +122,9 @@ class _MainScreenWidgetState extends State<MainScreenWidget> {
                       : ThemeMode.dark,
                 );
               },
-              icon: Icon(Icons.sunny, size: 32),
+              icon: _isPressed
+                  ? Icon(Icons.sunny, color: Colors.orangeAccent, size: 32)
+                  : Icon(Icons.dark_mode_outlined, size: 32),
             ),
           ),
         ),
@@ -126,6 +137,7 @@ class _MainScreenWidgetState extends State<MainScreenWidget> {
                 'Войти',
                 style: TextStyle(
                   fontSize: 20,
+                  color: Colors.grey,
                 ),
               ),
             ),
@@ -133,8 +145,9 @@ class _MainScreenWidgetState extends State<MainScreenWidget> {
           Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(
-              Icons.perm_contact_cal_rounded,
+              Icons.account_box_outlined,
               size: 36,
+              color: Colors.white,
             ),
           ),
         ],

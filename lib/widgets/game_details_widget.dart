@@ -11,7 +11,6 @@ import 'package:torrent_igruha/widgets/game_list/game_list_widget.dart';
 import 'package:torrent_igruha/widgets/main_screen_widget.dart';
 import 'package:torrent_igruha/widgets/sidebar_widget.dart';
 import 'package:torrent_igruha/widgets/theme_provider_widget.dart';
-
 import 'mode_colors_widget.dart';
 
 class GameDetailsWidget extends StatelessWidget {
@@ -61,6 +60,7 @@ class GameDetailsWidget extends StatelessWidget {
                 'Войти',
                 style: TextStyle(
                   fontSize: 20,
+                  color: Colors.grey,
                 ),
               ),
             ),
@@ -68,8 +68,9 @@ class GameDetailsWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(
-              Icons.perm_contact_cal_rounded,
+              Icons.account_box_outlined,
               size: 36,
+              color: Colors.white,
             ),
           ),
         ],
@@ -130,7 +131,7 @@ class GameDetailsWidget extends StatelessWidget {
                         SizedBox(height: 4),
                         Text(
                           'Неоф. статичное кидалово | Перди сколько влезет ;)',
-                          style: TextStyle(fontSize: 11, color: Color(0xFFBEBEC0)),
+                          style: TextStyle(fontSize: 11, color: ModeColors.title2(context)),
                           softWrap: true,
                         ),
                       ],
@@ -296,7 +297,7 @@ class GameDetailsWidget extends StatelessWidget {
                       height: 35,
                       width: 125,
                       decoration: BoxDecoration(
-                        color: Color(0xFFE7C200),
+                        color: ModeColors.voteDialog(context),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
